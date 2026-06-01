@@ -39,7 +39,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'models/app.dart';
 import 'models/category.dart';
 
-const _kDockOuterPadding = EdgeInsets.only(left: 12, right: 12, bottom: 6);
+const _kDockOuterPadding = EdgeInsets.only(left: 16, right: 16, bottom: 8);
 
 class FLauncher extends StatefulWidget {
   const FLauncher({super.key});
@@ -298,18 +298,11 @@ class _FLauncherState extends State<FLauncher> {
     );
 
     final content = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: Colors.white.withOpacity(0.15), width: 1.5),
-        //boxShadow: [
-        //  BoxShadow(
-        //    color: Colors.black.withOpacity(0.3),
-        //    blurRadius: 20,
-        //    offset: const Offset(0, 10),
-        //  )
-        //],
+        color: Colors.black.withOpacity(0.28),
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: Colors.white.withOpacity(0.08), width: 1),
       ),
       child: CategoryCleanRow(
         category: category,
