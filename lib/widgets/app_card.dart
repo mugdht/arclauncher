@@ -171,15 +171,15 @@ class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
                       aspectRatio: 16 / 9,
                       child: RepaintBoundary(
                         child: AnimatedScale(
-                          scale: !_moving && shouldHighlight ? 1.2 : 1.0,
+                          scale: !_moving && shouldHighlight ? 1.18 : 1.0,
                           duration: const Duration(milliseconds: 150),
                           alignment: Alignment.center,
                           curve: Curves.easeInOut,
                           child: Material(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(20),
                             clipBehavior: Clip.antiAlias,
-                            elevation: shouldHighlight ? 16 : 4,
-                            shadowColor: Colors.black,
+                            elevation: shouldHighlight ? 24 : 8,
+                            shadowColor: Colors.black.withOpacity(0.7),
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
@@ -193,6 +193,27 @@ class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
                                   onFocusChange: (focused) {
                                     _handleFocusChange(context, focused);
                                   },
+                                ),
+                                IgnorePointer(
+                                  child: AnimatedOpacity(
+                                    opacity: shouldHighlight ? 1.0 : 0.0,
+                                    duration: const Duration(milliseconds: 160),
+                                    curve: Curves.easeOut,
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topCenter,
+                                          end: Alignment.bottomCenter,
+                                          colors: [
+                                            Colors.white.withOpacity(0.35),
+                                            Colors.white.withOpacity(0.1),
+                                            Colors.transparent,
+                                          ],
+                                          stops: const [0.0, 0.3, 1.0],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                                 if (_moving) ..._arrows(),
                                 IgnorePointer(
@@ -647,11 +668,18 @@ class _HighlightOutline extends StatelessWidget {
       children: [
         DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: color,
-              width: 1,
+              color: color.withOpacity(0.95),
+              width: 2,
             ),
+            boxShadow: [
+              BoxShadow(
+                color: color.withOpacity(0.6),
+                blurRadius: 30,
+                spreadRadius: 4,
+              ),
+            ],
           ),
         ),
       ],

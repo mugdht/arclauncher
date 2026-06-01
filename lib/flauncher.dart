@@ -39,7 +39,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'models/app.dart';
 import 'models/category.dart';
 
-const _kDockOuterPadding = EdgeInsets.only(left: 12, right: 12, bottom: 6);
+const _kDockOuterPadding = EdgeInsets.only(left: 24, right: 24, bottom: 14);
 
 class FLauncher extends StatefulWidget {
   const FLauncher({super.key});
@@ -298,18 +298,25 @@ class _FLauncherState extends State<FLauncher> {
     );
 
     final content = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 22),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: Colors.white.withOpacity(0.15), width: 1.5),
-        //boxShadow: [
-        //  BoxShadow(
-        //    color: Colors.black.withOpacity(0.3),
-        //    blurRadius: 20,
-        //    offset: const Offset(0, 10),
-        //  )
-        //],
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withOpacity(0.18),
+            Colors.white.withOpacity(0.05),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(40),
+        border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.45),
+            blurRadius: 40,
+            offset: const Offset(0, 16),
+          )
+        ],
       ),
       child: CategoryCleanRow(
         category: category,
